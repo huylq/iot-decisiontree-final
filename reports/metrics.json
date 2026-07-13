@@ -1,0 +1,121 @@
+{
+  "dataset": {
+    "path": "D:\\Projects\\IoT Final\\data\\decision_control.xlsx",
+    "sheet": "all_cases",
+    "rows": 54,
+    "features": [
+      "pm25_bin",
+      "temperature_bin",
+      "humidity_bin",
+      "base_air_quality_score"
+    ],
+    "excluded_columns": [
+      "rule_id",
+      "target_level",
+      "level_name"
+    ],
+    "class_distribution": {
+      "0": 12,
+      "1": 18,
+      "2": 15,
+      "3": 9
+    }
+  },
+  "holdout": {
+    "test_size": 14,
+    "random_state": 42,
+    "accuracy": 1.0,
+    "confusion_matrix": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "classification_report": {
+      "Off/Standby": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "Low": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "Medium": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "High": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 14.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 14.0
+      }
+    }
+  },
+  "cross_validation": {
+    "method": "StratifiedKFold(n_splits=5, shuffle=True)",
+    "accuracy_scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mean_accuracy": 1.0,
+    "std_accuracy": 0.0
+  },
+  "final_model": {
+    "algorithm": "DecisionTreeClassifier",
+    "trained_rows": 54,
+    "max_depth_limit": 4,
+    "actual_depth": 4,
+    "node_count": 11,
+    "leaf_count": 6,
+    "feature_importance": {
+      "pm25_bin": 0.5966386554621849,
+      "temperature_bin": 0.0,
+      "humidity_bin": 0.40336134453781514,
+      "base_air_quality_score": 0.0
+    },
+    "rules": "|--- pm25_bin <= 4.50\n|   |--- pm25_bin <= 1.50\n|   |   |--- humidity_bin <= 1.50\n|   |   |   |--- class: 0\n|   |   |--- humidity_bin >  1.50\n|   |   |   |--- class: 1\n|   |--- pm25_bin >  1.50\n|   |   |--- pm25_bin <= 3.50\n|   |   |   |--- humidity_bin <= 1.50\n|   |   |   |   |--- class: 1\n|   |   |   |--- humidity_bin >  1.50\n|   |   |   |   |--- class: 2\n|   |   |--- pm25_bin >  3.50\n|   |   |   |--- class: 2\n|--- pm25_bin >  4.50\n|   |--- class: 3\n"
+  }
+}
